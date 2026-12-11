@@ -17,6 +17,9 @@ h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}.intro{color:var(--muted);line-
 <article class="card"><h2>وضعیت ارتباط</h2><div class="metric" id="conn">متصل نیست</div><div class="status" id="connSub">برای شروع، آدرس تونل و رمز را وارد کن.</div></article>
 <article class="card"><h2>وضعیت سرویس</h2><div class="metric" id="service">نامشخص</div><div class="muted" id="system">پس از اتصال نمایش داده می‌شود</div></article>
 <article class="card"><h2>آخرین بررسی</h2><div class="metric" id="last">—</div><div class="muted">زمان محلی مرورگر</div></article>
+<article class="card"><h2>زمان پاسخ سرور</h2><div class="metric" id="latency">—</div><div class="muted">مدت دریافت پاسخ</div></article>
+<article class="card"><h2>مدت پایش اتصال</h2><div class="metric" id="uptime">—</div><div class="muted">از اولین اتصال موفق این نشست</div></article>
+<article class="card"><h2>بررسی خودکار</h2><div class="metric" id="autoState">خاموش</div><div class="muted">هر ۱۵ ثانیه</div></article>
 <article class="card wide"><h2>اتصال امن به گوشی</h2>
 <div class="field"><label for="endpoint">آدرس تونل HTTPS</label><input id="endpoint" type="url" inputmode="url" placeholder="https://....trycloudflare.com" autocomplete="url"></div>
 <div class="field"><label for="token">رمز دسترسی (Token)</label><input id="token" type="password" placeholder="رمز موجود در token.txt" autocomplete="off"></div>
@@ -29,27 +32,35 @@ h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}.intro{color:var(--muted);line-
 </section><div class="footer">Termux Control Center · پروژه آزمایشی مستقل · فقط دریافت وضعیت با احراز هویت</div>
 </main><script>
 const $=id=>document.getElementById(id), logs=$('logs');
+let pollTimer=null, firstConnectedAt=null, lastLatency=null, checking=false;
+function fmtDuration(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return (h? h+' ساعت ':'')+(m?m+' دقیقه ':'')+sec+' ثانیه'}
+function startAuto(){if(pollTimer)return;pollTimer=setInterval(()=>checkStatus(true),15000);$('autoState').textContent='روشن';add('بررسی خودکار هر ۱۵ ثانیه فعال شد.')}
+function stopAuto(){if(pollTimer){clearInterval(pollTimer);pollTimer=null}$('autoState').textContent='خاموش'}
 function add(s){logs.textContent+='\n['+new Date().toLocaleTimeString('fa-IR')+'] '+s}
 function setOffline(message){$('conn').textContent='متصل نیست';$('conn').style.color='var(--red)';$('connSub').textContent=message;$('service').textContent='نامشخص';$('system').textContent='پس از اتصال نمایش داده می‌شود';$('refresh').disabled=true}
 function normalizeUrl(v){return v.trim().replace(/\/+$/,'')}
-async function checkStatus(){
+async function checkStatus(silent=false){
+ if(checking)return;checking=true;
+ const started=performance.now();
  const base=normalizeUrl($('endpoint').value), token=$('token').value.trim();
- if(!base||!token){setOffline('آدرس تونل و رمز هر دو لازم هستند.');add('اطلاعات اتصال ناقص است.');return}
- if(!/^https:\/\//i.test(base)){setOffline('آدرس باید با https:// شروع شود.');return}
+ if(!base||!token){setOffline('آدرس تونل و رمز هر دو لازم هستند.');if(!silent)add('اطلاعات اتصال ناقص است.');checking=false;return}
+ if(!/^https:\/\//i.test(base)){setOffline('آدرس باید با https:// شروع شود.');checking=false;return}
  $('connect').disabled=true;$('refresh').disabled=true;$('connSub').textContent='در حال بررسی ارتباط...';
  try{
   const response=await fetch(base+'/status',{method:'GET',headers:{'Authorization':'Bearer '+token},cache:'no-store'});
   if(!response.ok){if(response.status===401)throw new Error('رمز نادرست است یا دسترسی رد شد (401).');throw new Error('پاسخ سرویس: HTTP '+response.status)}
   const data=await response.json();
+  lastLatency=Math.round(performance.now()-started);$('latency').textContent=lastLatency+' ms';
+  if(!firstConnectedAt)firstConnectedAt=Date.now();$('uptime').textContent=fmtDuration(Date.now()-firstConnectedAt);
   if(data.status!=='online')throw new Error('پاسخ سرویس معتبر نیست.');
   $('conn').textContent='آنلاین';$('conn').style.color='var(--green)';$('connSub').textContent='ارتباط احراز هویت‌شده برقرار است.';
   $('service').textContent='فعال';$('system').textContent='سیستم‌عامل: '+(data.system||'—');
   $('device').textContent='دستگاه: '+(data.device||'—');$('python').textContent='نسخه Python: '+(data.python||'—');
   $('deviceTime').textContent='زمان دستگاه: '+(data.time||'—');$('last').textContent=new Date().toLocaleTimeString('fa-IR');
-  $('refresh').disabled=false;add('وضعیت گوشی با موفقیت دریافت شد.');
+  $('refresh').disabled=false;if(!silent)add('وضعیت گوشی با موفقیت دریافت شد.');startAuto();
  }catch(e){setOffline(e.message.includes('Failed to fetch')?'ارتباط مرورگر برقرار نشد؛ احتمالاً تنظیم CORS سرویس لازم است.':e.message);add('خطا: '+e.message)}
  finally{$('connect').disabled=false}
 }
 $('connect').addEventListener('click',checkStatus);$('refresh').addEventListener('click',checkStatus);
-$('disconnect').addEventListener('click',()=>{$('token').value='';$('endpoint').value='';setOffline('اتصال پاک شد.');$('last').textContent='—';$('device').textContent='دریافت نشده';$('python').textContent='نسخه Python: —';$('deviceTime').textContent='زمان دستگاه: —';add('اطلاعات اتصال از فرم پاک شد.')});
+$('disconnect').addEventListener('click',()=>{stopAuto();firstConnectedAt=null;$('uptime').textContent='—';$('latency').textContent='—';$('token').value='';$('endpoint').value='';setOffline('اتصال پاک شد.');$('last').textContent='—';$('device').textContent='دریافت نشده';$('python').textContent='نسخه Python: —';$('deviceTime').textContent='زمان دستگاه: —';add('اطلاعات اتصال از فرم پاک شد.')});
 </script></body></html>
