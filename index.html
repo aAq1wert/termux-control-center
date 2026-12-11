@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>Termux Control Center</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#25334a;--muted:#9aabc2;--gold:#e7bd65;--green:#51d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1b2b47 0,transparent 36%),var(--bg);color:#f3f6fc;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#f3d58c,#9c7029);display:grid;place-items:center;color:#111;font-weight:900;font-size:21px}.muted{color:var(--muted);font-size:13px}.pill{border:1px solid #6b542b;color:var(--gold);padding:9px 13px;border-radius:30px;font-size:12px}
+h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}.intro{color:var(--muted);line-height:1.9;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#142037,#101827);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.card h2{font-size:16px;margin:0 0 14px}.metric{font-size:24px;font-weight:bold;margin:8px 0}.status{color:var(--gold);font-size:13px}.wide{grid-column:span 2}.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:1px solid #43536e;background:#1a2941;color:#f5f7fb;padding:11px 15px;border-radius:11px;font:inherit;font-size:13px;cursor:pointer}button.primary{background:var(--gold);border-color:var(--gold);color:#17130a;font-weight:bold}button:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}.notice{border-right:3px solid var(--gold);background:#241f16;padding:13px 15px;border-radius:10px;color:#e8d8b5;font-size:13px;line-height:1.9;margin-top:16px}.log{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:13px;color:#b9c9df;font:12px/2 monospace;min-height:86px;white-space:pre-wrap}.filebox{border:1px dashed #43536e;padding:15px;border-radius:12px;color:var(--muted);font-size:13px}.footer{text-align:center;color:#75849b;font-size:12px;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">TC</div><div><strong>Termux Control Center</strong><div class="muted">پنل آزمایشی مدیریت ارتباط گوشی</div></div></div><div class="pill">نسخه آزمایشی · رابط مستقل</div></header>
+<h1>داشبورد مدیریت ترموکس</h1><p class="intro">محیط آزمایشی برای مشاهده وضعیت اتصال، ثبت رویدادها و آماده‌سازی انتقال فایل. این صفحه به‌تنهایی به گوشی یا ترموکس متصل نیست.</p>
+<section class="grid">
+<article class="card"><h2>وضعیت ارتباط</h2><div class="metric" id="conn">متصل نیست</div><div class="status" id="connSub">هنوز سرویس امنی پیکربندی نشده است</div></article>
+<article class="card"><h2>وضعیت سرویس</h2><div class="metric">نامشخص</div><div class="muted">پس از راه‌اندازی عامل محلی نمایش داده می‌شود</div></article>
+<article class="card"><h2>آخرین بررسی</h2><div class="metric" id="last">—</div><div class="muted">زمان محلی دستگاه</div></article>
+<article class="card wide"><h2>ابزارهای آزمایشی</h2><div class="actions"><button class="primary" id="check">بررسی رابط پنل</button><button id="logBtn">ثبت رویداد آزمایشی</button><button id="clear">پاک‌کردن گزارش</button></div><div class="notice">برای امنیت، اجرای فرمان دلخواه سیستم از طریق یک صفحه عمومی فعال نشده است. اتصال واقعی باید با توکن محدود، فهرست فرمان‌های مجاز و تأیید کاربر پیاده‌سازی شود.</div></article>
+<article class="card"><h2>مدیریت فایل</h2><div class="filebox">انتقال فایل پس از راه‌اندازی کانال امن فعال می‌شود.<br><br><input type="file" id="file" disabled aria-label="انتخاب فایل غیرفعال"></div></article>
+<article class="card wide"><h2>گزارش فعالیت</h2><div class="log" id="logs">[آماده] پنل در مرورگر بارگذاری شد.\n[اطلاع] ارتباط با ترموکس هنوز برقرار نشده است.</div></article>
+</section><div class="footer">Termux Control Center · پروژه آزمایشی مستقل · هیچ اطلاعاتی به سرور ارسال نمی‌شود</div>
+</main><script>
+const logs=document.getElementById('logs');function add(s){logs.textContent+='\n['+new Date().toLocaleTimeString('fa-IR')+'] '+s}
+document.getElementById('check').onclick=()=>{document.getElementById('last').textContent=new Date().toLocaleTimeString('fa-IR');add('بررسی رابط پنل موفق بود؛ این بررسی اتصال ترموکس را تأیید نمی‌کند.')};
+document.getElementById('logBtn').onclick=()=>add('رویداد آزمایشی توسط کاربر ثبت شد.');
+document.getElementById('clear').onclick=()=>{logs.textContent='گزارش پاک شد.'};
+</script></body></html>
