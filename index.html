@@ -59,7 +59,7 @@ async function checkStatus(silent=false){
   $('deviceTime').textContent='زمان دستگاه: '+(data.time||'—');$('last').textContent=new Date().toLocaleTimeString('fa-IR');
   $('refresh').disabled=false;if(!silent)add('وضعیت گوشی با موفقیت دریافت شد.');startAuto();
  }catch(e){setOffline(e.message.includes('Failed to fetch')?'ارتباط مرورگر برقرار نشد؛ احتمالاً تنظیم CORS سرویس لازم است.':e.message);add('خطا: '+e.message)}
- finally{$('connect').disabled=false}
+ finally{$('connect').disabled=false;checking=false}
 }
 $('connect').addEventListener('click',checkStatus);$('refresh').addEventListener('click',checkStatus);
 $('disconnect').addEventListener('click',()=>{stopAuto();firstConnectedAt=null;$('uptime').textContent='—';$('latency').textContent='—';$('token').value='';$('endpoint').value='';setOffline('اتصال پاک شد.');$('last').textContent='—';$('device').textContent='دریافت نشده';$('python').textContent='نسخه Python: —';$('deviceTime').textContent='زمان دستگاه: —';add('اطلاعات اتصال از فرم پاک شد.')});
