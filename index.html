@@ -21,7 +21,7 @@ h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}.intro{color:var(--muted);line-
 <article class="card"><h2>مدت پایش اتصال</h2><div class="metric" id="uptime">—</div><div class="muted">از اولین اتصال موفق این نشست</div></article>
 <article class="card"><h2>بررسی خودکار</h2><div class="metric" id="autoState">خاموش</div><div class="muted">هر ۱۵ ثانیه</div></article>
 <article class="card wide"><h2>اتصال امن به گوشی</h2>
-<div class="field"><label for="endpoint">آدرس تونل HTTPS</label><input id="endpoint" type="url" inputmode="url" value="https://lying-fence-dist-feels.trycloudflare.com" autocomplete="url"></div>
+<div class="field"><label for="endpoint">آدرس تونل HTTPS</label><input id="endpoint" type="url" inputmode="url" value="https://superintendent-pst-dominant-outlet.trycloudflare.com" autocomplete="url"></div>
 <div class="field"><label for="token">رمز دسترسی (Token)</label><input id="token" type="password" placeholder="رمز موجود در token.txt" autocomplete="off"></div>
 <div class="actions"><button class="primary" id="connect">اتصال و بررسی وضعیت</button><button id="refresh" disabled>بررسی مجدد</button><button id="disconnect">قطع اتصال و پاک‌کردن رمز</button></div>
 <p class="hint">آدرس فعلی تونل از قبل وارد شده است. Quick Tunnel موقت است و با اجرای دوباره Cloudflare ممکن است تغییر کند؛ در آن صورت فقط همین فیلد را با آدرس جدید جایگزین کن. رمز فقط در حافظه نشست مرورگر استفاده می‌شود و در مخزن GitHub ذخیره نمی‌شود.</p>
@@ -75,7 +75,7 @@ async function checkStatus(silent=false){
 async function loadFiles(folder){
  const base=normalizeUrl($('endpoint').value), token=$('token').value.trim();
  if(!base||!token){$('filesStatus').textContent='ابتدا آدرس تونل و Token را وارد و اتصال را برقرار کن.';return}
- if(!/^https:\\/\\//i.test(base)){$('filesStatus').textContent='آدرس تونل باید HTTPS باشد.';return}
+ if(!/^https:\/\//i.test(base)){$('filesStatus').textContent='آدرس تونل باید HTTPS باشد.';return}
  $('filesStatus').textContent='در حال دریافت فهرست '+folder+'...';
  $('filesList').replaceChildren();
  $('listControl').disabled=true;$('listGrabcam').disabled=true;
