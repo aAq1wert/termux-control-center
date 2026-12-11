@@ -21,11 +21,11 @@ h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}.intro{color:var(--muted);line-
 <article class="card"><h2>مدت پایش اتصال</h2><div class="metric" id="uptime">—</div><div class="muted">از اولین اتصال موفق این نشست</div></article>
 <article class="card"><h2>بررسی خودکار</h2><div class="metric" id="autoState">خاموش</div><div class="muted">هر ۱۵ ثانیه</div></article>
 <article class="card wide"><h2>اتصال امن به گوشی</h2>
-<div class="field"><label for="endpoint">آدرس تونل HTTPS</label><input id="endpoint" type="url" inputmode="url" placeholder="https://....trycloudflare.com" autocomplete="url"></div>
+<div class="field"><label for="endpoint">آدرس تونل HTTPS</label><input id="endpoint" type="url" inputmode="url" value="https://lying-fence-dist-feels.trycloudflare.com" autocomplete="url"></div>
 <div class="field"><label for="token">رمز دسترسی (Token)</label><input id="token" type="password" placeholder="رمز موجود در token.txt" autocomplete="off"></div>
 <div class="actions"><button class="primary" id="connect">اتصال و بررسی وضعیت</button><button id="refresh" disabled>بررسی مجدد</button><button id="disconnect">قطع اتصال و پاک‌کردن رمز</button></div>
-<p class="hint">آدرس تونل موقت است و ممکن است با اجرای دوباره Cloudflare تغییر کند. رمز فقط تا پایان نشست فعلی مرورگر نگهداری می‌شود و در مخزن GitHub ذخیره نمی‌شود.</p>
-<div class="notice">این پنل فعلاً فقط اطلاعات وضعیت را می‌خواند و هیچ فرمانی روی گوشی اجرا نمی‌کند. اگر خطای CORS دیدی، باید تنظیم مجاز مرورگر را در سرویس Termux اضافه کنیم.</div>
+<p class="hint">آدرس فعلی تونل از قبل وارد شده است. Quick Tunnel موقت است و با اجرای دوباره Cloudflare ممکن است تغییر کند؛ در آن صورت فقط همین فیلد را با آدرس جدید جایگزین کن. رمز فقط در حافظه نشست مرورگر استفاده می‌شود و در مخزن GitHub ذخیره نمی‌شود.</p>
+<div class="notice">این پنل فقط اطلاعات وضعیت را می‌خواند و هیچ فرمانی روی گوشی اجرا نمی‌کند. سرویس Termux باید روشن باشد و آدرس تونل معتبر بماند.</div>
 </article>
 <article class="card"><h2>اطلاعات دستگاه</h2><div class="muted" id="device">دریافت نشده</div><div class="muted" id="python">نسخه Python: —</div><div class="muted" id="deviceTime">زمان دستگاه: —</div></article>
 <article class="card wide"><h2>گزارش فعالیت</h2><div class="log" id="logs">[آماده] پنل بارگذاری شد.\n[امنیت] رمز در فایل عمومی سایت قرار ندارد.</div></article>
