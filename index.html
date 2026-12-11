@@ -4,26 +4,52 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d18"><title>Termux Control Center</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#25334a;--muted:#9aabc2;--gold:#e7bd65;--green:#51d6a0}
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#25334a;--muted:#9aabc2;--gold:#e7bd65;--green:#51d6a0;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1b2b47 0,transparent 36%),var(--bg);color:#f3f6fc;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
 .wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#f3d58c,#9c7029);display:grid;place-items:center;color:#111;font-weight:900;font-size:21px}.muted{color:var(--muted);font-size:13px}.pill{border:1px solid #6b542b;color:var(--gold);padding:9px 13px;border-radius:30px;font-size:12px}
-h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}.intro{color:var(--muted);line-height:1.9;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#142037,#101827);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.card h2{font-size:16px;margin:0 0 14px}.metric{font-size:24px;font-weight:bold;margin:8px 0}.status{color:var(--gold);font-size:13px}.wide{grid-column:span 2}.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:1px solid #43536e;background:#1a2941;color:#f5f7fb;padding:11px 15px;border-radius:11px;font:inherit;font-size:13px;cursor:pointer}button.primary{background:var(--gold);border-color:var(--gold);color:#17130a;font-weight:bold}button:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}.notice{border-right:3px solid var(--gold);background:#241f16;padding:13px 15px;border-radius:10px;color:#e8d8b5;font-size:13px;line-height:1.9;margin-top:16px}.log{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:13px;color:#b9c9df;font:12px/2 monospace;min-height:86px;white-space:pre-wrap}.filebox{border:1px dashed #43536e;padding:15px;border-radius:12px;color:var(--muted);font-size:13px}.footer{text-align:center;color:#75849b;font-size:12px;margin-top:28px}
+h1{font-size:clamp(23px,4vw,34px);margin:0 0 7px}.intro{color:var(--muted);line-height:1.9;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#142037,#101827);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.card h2{font-size:16px;margin:0 0 14px}.metric{font-size:24px;font-weight:bold;margin:8px 0;overflow-wrap:anywhere}.status{color:var(--gold);font-size:13px}.wide{grid-column:span 2}.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:1px solid #43536e;background:#1a2941;color:#f5f7fb;padding:11px 15px;border-radius:11px;font:inherit;font-size:13px;cursor:pointer}button.primary{background:var(--gold);border-color:var(--gold);color:#17130a;font-weight:bold}button:disabled{opacity:.55;cursor:wait}button:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}.notice{border-right:3px solid var(--gold);background:#241f16;padding:13px 15px;border-radius:10px;color:#e8d8b5;font-size:13px;line-height:1.9;margin-top:16px}.log{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:13px;color:#b9c9df;font:12px/2 monospace;min-height:86px;white-space:pre-wrap;overflow-wrap:anywhere}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;color:#cbd6e6}.field input{width:100%;background:#0b1220;border:1px solid #43536e;border-radius:10px;padding:12px;color:#fff;font:13px Tahoma,Arial;direction:ltr;text-align:left}.hint{font-size:12px;color:var(--muted);line-height:1.8}.footer{text-align:center;color:#75849b;font-size:12px;margin-top:28px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}}
 </style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">TC</div><div><strong>Termux Control Center</strong><div class="muted">پنل آزمایشی مدیریت ارتباط گوشی</div></div></div><div class="pill">نسخه آزمایشی · رابط مستقل</div></header>
-<h1>داشبورد مدیریت ترموکس</h1><p class="intro">محیط آزمایشی برای مشاهده وضعیت اتصال، ثبت رویدادها و آماده‌سازی انتقال فایل. این صفحه به‌تنهایی به گوشی یا ترموکس متصل نیست.</p>
+<header class="top"><div class="brand"><div class="logo">TC</div><div><strong>Termux Control Center</strong><div class="muted">پنل آزمایشی مدیریت ارتباط گوشی</div></div></div><div class="pill">نسخه آزمایشی · اتصال احراز هویت‌شده</div></header>
+<h1>داشبورد مدیریت ترموکس</h1><p class="intro">آدرس تونل و رمز را خودت وارد کن تا وضعیت واقعی سرویس گوشی دریافت شود. اطلاعات محرمانه در کد عمومی سایت قرار نمی‌گیرد.</p>
 <section class="grid">
-<article class="card"><h2>وضعیت ارتباط</h2><div class="metric" id="conn">متصل نیست</div><div class="status" id="connSub">هنوز سرویس امنی پیکربندی نشده است</div></article>
-<article class="card"><h2>وضعیت سرویس</h2><div class="metric">نامشخص</div><div class="muted">پس از راه‌اندازی عامل محلی نمایش داده می‌شود</div></article>
-<article class="card"><h2>آخرین بررسی</h2><div class="metric" id="last">—</div><div class="muted">زمان محلی دستگاه</div></article>
-<article class="card wide"><h2>ابزارهای آزمایشی</h2><div class="actions"><button class="primary" id="check">بررسی رابط پنل</button><button id="logBtn">ثبت رویداد آزمایشی</button><button id="clear">پاک‌کردن گزارش</button></div><div class="notice">برای امنیت، اجرای فرمان دلخواه سیستم از طریق یک صفحه عمومی فعال نشده است. اتصال واقعی باید با توکن محدود، فهرست فرمان‌های مجاز و تأیید کاربر پیاده‌سازی شود.</div></article>
-<article class="card"><h2>مدیریت فایل</h2><div class="filebox">انتقال فایل پس از راه‌اندازی کانال امن فعال می‌شود.<br><br><input type="file" id="file" disabled aria-label="انتخاب فایل غیرفعال"></div></article>
-<article class="card wide"><h2>گزارش فعالیت</h2><div class="log" id="logs">[آماده] پنل در مرورگر بارگذاری شد.\n[اطلاع] ارتباط با ترموکس هنوز برقرار نشده است.</div></article>
-</section><div class="footer">Termux Control Center · پروژه آزمایشی مستقل · هیچ اطلاعاتی به سرور ارسال نمی‌شود</div>
+<article class="card"><h2>وضعیت ارتباط</h2><div class="metric" id="conn">متصل نیست</div><div class="status" id="connSub">برای شروع، آدرس تونل و رمز را وارد کن.</div></article>
+<article class="card"><h2>وضعیت سرویس</h2><div class="metric" id="service">نامشخص</div><div class="muted" id="system">پس از اتصال نمایش داده می‌شود</div></article>
+<article class="card"><h2>آخرین بررسی</h2><div class="metric" id="last">—</div><div class="muted">زمان محلی مرورگر</div></article>
+<article class="card wide"><h2>اتصال امن به گوشی</h2>
+<div class="field"><label for="endpoint">آدرس تونل HTTPS</label><input id="endpoint" type="url" inputmode="url" placeholder="https://....trycloudflare.com" autocomplete="url"></div>
+<div class="field"><label for="token">رمز دسترسی (Token)</label><input id="token" type="password" placeholder="رمز موجود در token.txt" autocomplete="off"></div>
+<div class="actions"><button class="primary" id="connect">اتصال و بررسی وضعیت</button><button id="refresh" disabled>بررسی مجدد</button><button id="disconnect">قطع اتصال و پاک‌کردن رمز</button></div>
+<p class="hint">آدرس تونل موقت است و ممکن است با اجرای دوباره Cloudflare تغییر کند. رمز فقط تا پایان نشست فعلی مرورگر نگهداری می‌شود و در مخزن GitHub ذخیره نمی‌شود.</p>
+<div class="notice">این پنل فعلاً فقط اطلاعات وضعیت را می‌خواند و هیچ فرمانی روی گوشی اجرا نمی‌کند. اگر خطای CORS دیدی، باید تنظیم مجاز مرورگر را در سرویس Termux اضافه کنیم.</div>
+</article>
+<article class="card"><h2>اطلاعات دستگاه</h2><div class="muted" id="device">دریافت نشده</div><div class="muted" id="python">نسخه Python: —</div><div class="muted" id="deviceTime">زمان دستگاه: —</div></article>
+<article class="card wide"><h2>گزارش فعالیت</h2><div class="log" id="logs">[آماده] پنل بارگذاری شد.\n[امنیت] رمز در فایل عمومی سایت قرار ندارد.</div></article>
+</section><div class="footer">Termux Control Center · پروژه آزمایشی مستقل · فقط دریافت وضعیت با احراز هویت</div>
 </main><script>
-const logs=document.getElementById('logs');function add(s){logs.textContent+='\n['+new Date().toLocaleTimeString('fa-IR')+'] '+s}
-document.getElementById('check').onclick=()=>{document.getElementById('last').textContent=new Date().toLocaleTimeString('fa-IR');add('بررسی رابط پنل موفق بود؛ این بررسی اتصال ترموکس را تأیید نمی‌کند.')};
-document.getElementById('logBtn').onclick=()=>add('رویداد آزمایشی توسط کاربر ثبت شد.');
-document.getElementById('clear').onclick=()=>{logs.textContent='گزارش پاک شد.'};
+const $=id=>document.getElementById(id), logs=$('logs');
+function add(s){logs.textContent+='\n['+new Date().toLocaleTimeString('fa-IR')+'] '+s}
+function setOffline(message){$('conn').textContent='متصل نیست';$('conn').style.color='var(--red)';$('connSub').textContent=message;$('service').textContent='نامشخص';$('system').textContent='پس از اتصال نمایش داده می‌شود';$('refresh').disabled=true}
+function normalizeUrl(v){return v.trim().replace(/\/+$/,'')}
+async function checkStatus(){
+ const base=normalizeUrl($('endpoint').value), token=$('token').value.trim();
+ if(!base||!token){setOffline('آدرس تونل و رمز هر دو لازم هستند.');add('اطلاعات اتصال ناقص است.');return}
+ if(!/^https:\/\//i.test(base)){setOffline('آدرس باید با https:// شروع شود.');return}
+ $('connect').disabled=true;$('refresh').disabled=true;$('connSub').textContent='در حال بررسی ارتباط...';
+ try{
+  const response=await fetch(base+'/status',{method:'GET',headers:{'Authorization':'Bearer '+token},cache:'no-store'});
+  if(!response.ok){if(response.status===401)throw new Error('رمز نادرست است یا دسترسی رد شد (401).');throw new Error('پاسخ سرویس: HTTP '+response.status)}
+  const data=await response.json();
+  if(data.status!=='online')throw new Error('پاسخ سرویس معتبر نیست.');
+  $('conn').textContent='آنلاین';$('conn').style.color='var(--green)';$('connSub').textContent='ارتباط احراز هویت‌شده برقرار است.';
+  $('service').textContent='فعال';$('system').textContent='سیستم‌عامل: '+(data.system||'—');
+  $('device').textContent='دستگاه: '+(data.device||'—');$('python').textContent='نسخه Python: '+(data.python||'—');
+  $('deviceTime').textContent='زمان دستگاه: '+(data.time||'—');$('last').textContent=new Date().toLocaleTimeString('fa-IR');
+  $('refresh').disabled=false;add('وضعیت گوشی با موفقیت دریافت شد.');
+ }catch(e){setOffline(e.message.includes('Failed to fetch')?'ارتباط مرورگر برقرار نشد؛ احتمالاً تنظیم CORS سرویس لازم است.':e.message);add('خطا: '+e.message)}
+ finally{$('connect').disabled=false}
+}
+$('connect').addEventListener('click',checkStatus);$('refresh').addEventListener('click',checkStatus);
+$('disconnect').addEventListener('click',()=>{$('token').value='';$('endpoint').value='';setOffline('اتصال پاک شد.');$('last').textContent='—';$('device').textContent='دریافت نشده';$('python').textContent='نسخه Python: —';$('deviceTime').textContent='زمان دستگاه: —';add('اطلاعات اتصال از فرم پاک شد.')});
 </script></body></html>
